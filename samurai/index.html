@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Samurai Hero UI</title>
+<meta name="description" content="Click everything. It works."><link rel="canonical" href="https://operistudio.github.io/samurai/"><link rel="icon" href="../icon.png"><meta name="theme-color" content="#b3181e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PRO, UI Designer"><meta property="og:title" content="Samurai Hero UI"><meta property="og:description" content="Click everything. It works."><meta property="og:url" content="https://operistudio.github.io/samurai/">
+<meta property="og:image" content="https://operistudio.github.io/card/samurai.gif"><meta property="og:image:type" content="image/gif"><meta property="og:image:width" content="800"><meta property="og:image:height" content="450"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://operistudio.github.io/card/samurai.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Protest+Revolution&family=Saira:wght@500;600;700&display=swap">
+<style>
+:root{--v:#b5191f;--t:#17120f;--p:#e9e7e4;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+#tudo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;transform-origin:0 0}
+html,body{height:100%;overflow:hidden;background:#cfcdca}
+body{font:500 20px/1.5 Saira,sans-serif;color:var(--t);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--t);outline-offset:6px}
+.pin{font-family:"Protest Revolution",Saira,sans-serif;font-weight:400;line-height:1}
+.tinta{display:block;background:currentColor;-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat}
+#fundo{position:absolute;inset:0;background:radial-gradient(120% 90% at 42% 45%,#f3f2f0 0,#dddbd8 46%,#b3b0ac 100%)}
+#fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#a9a6a3 0,transparent 24%)}
+#cena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cena{-webkit-mask:linear-gradient(#000 74%,rgba(0,0,0,.0) 98%);mask:linear-gradient(#000 74%,rgba(0,0,0,0) 98%);opacity:0;transition:opacity .6s}
+body.on #cena{opacity:1}
+.palco{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.a{position:absolute}
+.cam{will-change:transform}
+/* fundo pintado */
+.monte{left:-960px;width:3840px;color:#5d5752}
+#sol{left:352px;top:42px;width:900px;height:900px;color:var(--v)}
+.resp{color:var(--t)}
+#anel{left:90px;top:100px;width:1400px;height:1400px;color:#4a433e}
+/* topo */
+#volta{left:52px;top:44px;display:flex;align-items:center;gap:26px}
+#volta .tinta{width:112px;height:56px;color:var(--t);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}#volta:hover .tinta{transform:translateX(-12px)}
+#volta b{font-size:70px;color:var(--v)}
+.moeda{display:flex;align-items:center;gap:14px;justify-content:flex-end;color:var(--v);font-weight:700;font-size:34px;line-height:46px;letter-spacing:.03em}
+.moeda svg{width:42px;height:42px}
+/* nos do anel */
+.no{display:flex;align-items:center;height:96px;transform:translate(-48px,-48px)}
+.no .bola{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:#efedea;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #17120f;transition:background .2s,color .2s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.no .bola::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px dotted currentColor;opacity:.45}
+.no svg{width:56px;height:56px}
+.no .rot{position:relative;margin-left:-22px;padding:0 0 0 46px;height:88px;width:330px;display:flex;align-items:center}
+.no .rot .tinta{position:absolute;inset:0;color:var(--v);clip-path:inset(0 100% 0 0);transition:clip-path .38s cubic-bezier(.2,.8,.2,1)}
+.no .rot b{position:relative;font-size:46px;transition:color .15s,translate .25s cubic-bezier(.3,1.6,.5,1)}
+.no:hover .bola{scale:1.08}.no:hover b{translate:8px 0}
+.no[aria-selected=true] .bola{background:var(--v);color:#fff;box-shadow:inset 0 0 0 3px #7c0d12}
+.no[aria-selected=true] .rot .tinta{clip-path:inset(0)}.no[aria-selected=true] b{color:#fff}
+/* painel da direita */
+.painel{left:1214px;top:0;width:640px;height:1080px;visibility:hidden}
+.painel.on{visibility:visible}
+.painel.on>*{animation:entra .42s calc(var(--d,0)*55ms) cubic-bezier(.16,1,.3,1) backwards}
+@keyframes entra{from{opacity:0;translate:46px 0}}
+#kan{left:1318px;top:46px;width:226px;height:420px;color:#c6c3bf;transition:opacity .3s}body[data-aba=eq] #kan,body[data-aba=lore] #kan{opacity:0}
+.corta{left:0;top:-200px;width:1190px;height:1500px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 84%,transparent);mask:linear-gradient(90deg,#000 84%,transparent)}
+#nome{left:28px;top:214px;font-size:118px;color:var(--v);white-space:nowrap}#nome::first-letter{font-size:172px}
+.nivel{left:34px;top:382px;display:flex;align-items:center;gap:18px}
+.selo{position:relative;width:64px;height:64px;display:grid;place-items:center;color:var(--v)}.selo .tinta{position:absolute;inset:-6px}.selo b{position:relative;color:#fff;font-weight:700;font-size:32px}
+.xp{position:relative;width:360px;height:20px}.xp .tinta{position:absolute;inset:0}.xp .tinta:first-child{color:#a39e99}.xp .tinta+.tinta{color:var(--t);clip-path:inset(0 calc(100% - var(--x)) 0 0);transition:clip-path .5s}
+.nivel em{font-style:normal;font-weight:600;font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.tec{top:496px;left:-6px;display:grid;grid-template-columns:repeat(4,162px)}
+.tc{position:relative;height:216px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.tc .los{position:relative;width:136px;height:136px;display:grid;place-items:center}
+.tc .los i{position:absolute;inset:20px;rotate:45deg;background:linear-gradient(135deg,#fbfaf9,#cfccc8);box-shadow:0 0 0 2px #17120f,0 0 0 7px #e4e2df,0 0 0 8px #8f8a85;transition:background .18s,inset .25s cubic-bezier(.3,1.6,.5,1)}
+.tc .los .tinta{position:relative;width:88px;height:88px;transition:color .15s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.tc .man{position:absolute!important;width:300px!important;height:300px!important;left:-82px;top:-82px;color:var(--v);opacity:0;scale:.5;transition:opacity .2s,scale .35s cubic-bezier(.2,1.4,.4,1)!important}
+.tc:hover .los i{inset:15px}.tc:hover .los .tinta:not(.man){scale:1.1}
+.tc[aria-pressed=true] .man{opacity:1;scale:1}.tc[aria-pressed=true] .los i{background:var(--v);inset:14px}.tc[aria-pressed=true] .los .tinta:not(.man){color:#fff;scale:1.08}
+.tc b{margin-top:6px;font-weight:700;font-size:18px;line-height:22px}.tc span.n{font-weight:500;font-size:17px;line-height:26px;color:#4d4641}.tc[aria-pressed=true] b{color:var(--v)}
+.risco{left:14px;top:736px;width:610px;height:20px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--t)}.risco .tinta{flex:1;height:7px}.risco i{width:11px;height:11px;rotate:45deg;background:currentColor}.risco i:nth-of-type(2){width:15px;height:15px;background:var(--v)}
+#diz{left:20px;top:774px;width:600px;min-height:120px;font-size:22px;line-height:1.5;color:#2c2521}
+#ok{left:118px;top:922px;width:404px;height:112px;display:grid;place-items:center;color:#fff}
+#ok .tinta{position:absolute;inset:0;color:var(--v);transition:color .2s,scale .25s cubic-bezier(.3,1.6,.5,1)}#ok b{position:relative;font-size:56px;transition:translate .2s}
+#ok:hover .tinta{scale:1.07 1.04}#ok:active .tinta{scale:.97}#ok.foi .tinta{color:var(--t)}
+/* equip */
+.tit{left:20px;top:150px;font-size:96px;color:var(--v)}
+.lin{left:0;width:640px;height:104px;color:var(--t)}
+.lin .pp{position:absolute;inset:0;-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat;background:linear-gradient(100deg,#fbfaf9,#d7d4d0 70%,#c1bdb8);transition:background .2s}
+.lin::before{content:"";position:absolute;inset:6px 0 -5px;background:rgba(23,18,15,.42);-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat}
+.lin b{position:absolute;left:28px;top:14px;font-weight:700;font-size:30px;line-height:36px;letter-spacing:.03em;color:var(--v)}.lin span.s{position:absolute;left:28px;top:53px;font-size:21px;line-height:28px;font-weight:600}
+.lin .ch{position:absolute;right:46px;top:17px;width:140px;height:70px;display:grid;place-items:center;color:#fff;transition:scale .2s cubic-bezier(.3,1.6,.5,1)}.lin .ch .tinta{position:absolute;inset:0;color:#807a75}.lin .ch em{position:relative;font-style:normal;font-size:38px}
+.lin[aria-pressed=true] .ch .tinta{color:var(--v)}.lin:hover{translate:-10px 0}.lin{transition:translate .25s cubic-bezier(.2,.8,.2,1)}.lin:active .ch{scale:.92}
+.painel.on>.lin{animation-name:entra}
+/* lore */
+#lore p{position:absolute;left:24px;width:596px;font-size:25px;line-height:1.55;color:#2c2521}
+#lkan{right:0;top:160px;width:100px;height:186px;color:var(--v)}
+/* confirmar */
+#corte{position:absolute;inset:0;z-index:9;pointer-events:none;visibility:hidden}
+#corte.vai{visibility:visible}
+#corte .f{position:absolute;left:-10%;width:120%;height:52%;top:24%;color:var(--v);rotate:-9deg;clip-path:inset(-20% 100% -20% 0)}
+#corte.vai .f{animation:corta 2.1s cubic-bezier(.7,0,.2,1) both}@keyframes corta{0%{clip-path:inset(-20% 100% -20% 0)}16%,78%{clip-path:inset(-20% 0 -20% 0)}100%{clip-path:inset(-20% 0 -20% 100%)}}
+#corte b{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:min(17vmax,30vmin);color:#fff;rotate:-9deg}#corte.vai b{animation:fala 2.1s both}@keyframes fala{0%,12%{opacity:0;scale:1.25}20%,76%{opacity:1;scale:1}84%,100%{opacity:0;scale:1}}
+#estouro{color:var(--t);opacity:0;width:900px;height:640px;pointer-events:none}#estouro.vai{animation:est .7s ease-out}@keyframes est{0%{opacity:0;scale:.4}12%{opacity:.9;scale:1}60%{opacity:.75}100%{opacity:0;scale:1.06}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+#marca{left:58px;top:944px;width:210px;opacity:.92;transition:opacity .2s}#marca img{display:block;width:100%}#marca:hover{opacity:1}</style></head>
+<body>
+<div id="tudo">
+<div id="fundo"></div>
+<div class="palco">
+<div class="a cam" data-k="6"><span class="a tinta monte" style="top:470px;height:700px;opacity:.34;--i:url(i/monte1.webp)"></span></div>
+<div class="a cam" data-k="12"><span class="a tinta monte" style="top:500px;height:760px;opacity:.5;--i:url(i/monte2.webp)"></span></div>
+<div class="a cam" data-k="20"><span class="a tinta" id="sol" style="--i:url(i/sol.webp)"></span></div>
+<div class="a cam" data-k="28"><span class="a tinta" id="kan" style="--i:url(i/kanji.webp)"></span><span class="a corta"><span class="a tinta" id="anel" style="--i:url(i/enso.webp)"></span></span><span class="a tinta resp" style="left:300px;top:-90px;width:620px;height:620px;--i:url(i/respingo.webp)"></span><span class="a tinta resp" style="left:760px;top:600px;width:480px;height:343px;--i:url(i/respingo2.webp)"></span></div>
+</div>
+<canvas id="cena" aria-label="Kurogane, an R6 samurai holding a katana"></canvas>
+<div class="palco" id="ui">
+<span class="a tinta" id="estouro" style="left:340px;top:200px;--i:url(i/respingo2.webp)"></span>
+<a class="a" id="marca" href="../" aria-label="PRO, see all my UIs"><img src="i/pro.webp" alt=""></a><button class="a" id="volta" type="button" aria-label="Back"><span class="tinta" style="--i:url(i/seta.webp)"></span><b class="pin">Hero</b></button><span class="a tinta" style="left:40px;top:128px;width:372px;height:8px;--i:url(i/linha.webp)"></span>
+<div class="a" style="right:60px;top:40px"><div class="moeda"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="2" y="2" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="3.500"/><path d="M12 10L21 21L30 10M21 21V33M13 22H29M13 27.500H29" fill="none" stroke="currentColor" stroke-width="4"/></svg>100</div><div class="moeda" style="margin-top:12px"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18.500" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="21" cy="21" r="12.500" fill="currentColor"/><rect x="16" y="16" width="10" height="10" fill="#d9d7d4"/></svg>100</div></div>
+<div role="tablist" aria-label="Hero menu">
+<button class="a no" role="tab" data-aba="tec" aria-selected="true" style="left:173px;top:376px"><span class="bola"><svg viewBox="0 0 56 56" aria-hidden="true"><g fill="currentColor"><path d="M47 4C36 13 24 25 14.500 37.500L18.500 41.500C31 31 42 18 50 6Z"/><path d="M10.500 34.500L21.500 45.500L19 48L8 37Z"/><path d="M12 42L4 50L6.500 52.500L14.500 44.500Z"/><path d="M9 4C20 13 32 25 41.500 37.500L37.500 41.500C25 31 14 18 6 6Z"/><path d="M45.500 34.500L34.500 45.500L37 48L48 37Z"/><path d="M44 42L52 50L49.500 52.500L41.500 44.500Z"/></g></svg></span><span class="rot"><span class="tinta" style="--i:url(i/aba.webp)"></span><b class="pin">Skills</b></span></button>
+<button class="a no" role="tab" data-aba="eq" aria-selected="false" style="left:132px;top:600px"><span class="bola"><svg viewBox="0 0 56 56" aria-hidden="true"><g fill="currentColor"><path d="M26 17C15 17 9 10 11 1C5 8 5 17 12 22C16 25 21 26 26 26ZM30 17C41 17 47 10 45 1C51 8 51 17 44 22C40 25 35 26 30 26Z"/><circle cx="28" cy="21" r="5.500"/><path d="M12 28C17 31.500 39 31.500 44 28L46 35C38 38.500 18 38.500 10 35Z"/><path d="M9 31L2 47L13 45L15 37.500ZM47 31L54 47L43 45L41 37.500Z"/><path d="M17 39C24 41 32 41 39 39L37 48L32 54H24L19 48ZM22 43.500L27 45.500V43ZM34 43.500L29 45.500V43ZM23 49H33V50.800H23Z" fill-rule="evenodd"/></g></svg></span><span class="rot"><span class="tinta" style="--i:url(i/aba.webp)"></span><b class="pin">Equip</b></span></button>
+<button class="a no" role="tab" data-aba="lore" aria-selected="false" style="left:173px;top:824px"><span class="bola"><svg viewBox="0 0 56 56" aria-hidden="true"><g fill="currentColor"><path d="M13 9H43V47H13Z"/><rect x="6" y="5" width="44" height="7" rx="1.500"/><rect x="6" y="44" width="44" height="7" rx="1.500"/><rect x="2" y="7" width="52" height="3"/><rect x="2" y="46" width="52" height="3"/></g><g fill="var(--f,#efedea)"><rect x="32" y="17" width="3.200" height="22"/><rect x="26" y="17" width="3.200" height="16"/><rect x="20" y="17" width="3.200" height="20"/></g></svg></span><span class="rot"><span class="tinta" style="--i:url(i/aba.webp)"></span><b class="pin">Lore</b></span></button>
+</div>
+<section class="a painel on" id="tec" role="tabpanel" aria-label="Skills">
+<h1 class="a pin" id="nome" style="--d:1">Kurogane</h1>
+<div class="a nivel" style="--d:2"><span class="selo"><span class="tinta" style="--i:url(i/selo.webp)"></span><b>71</b></span><span class="xp" style="--x:82%"><span class="tinta" style="--i:url(i/barra.webp)"></span><span class="tinta" style="--i:url(i/barra.webp)"></span></span><em>510/620</em></div>
+<div class="a tec" style="--d:3"></div>
+<div class="a risco" style="--d:4"><span class="tinta" style="--i:url(i/linha2.webp)"></span><i></i><i></i><i></i><span class="tinta" style="--i:url(i/linha.webp)"></span></div>
+<p class="a" id="diz" style="--d:5"></p>
+<button class="a" id="ok" type="button" style="--d:6"><span class="tinta" style="--i:url(i/confirma.webp)"></span><b class="pin">Confirm</b></button>
+</section>
+<section class="a painel" id="eq" role="tabpanel" aria-label="Equip"><h2 class="a pin tit">Equip</h2></section>
+<section class="a painel" id="lore" role="tabpanel" aria-label="Lore"><h2 class="a pin tit" style="--d:0">Lore</h2><span class="a tinta" id="lkan" style="--i:url(i/kanji.webp);--d:1"></span>
+<p style="top:366px;--d:2">Kurogane was a smith before he was a swordsman. He forged one blade a year and gave every one of them away.</p><p style="top:548px;--d:3">The winter his village burned, he walked into the ashes, found the last blade he had made, and put on the armor of the man who had lit the fire.</p><p style="top:768px;--d:4">He has not taken off the mask since. Nobody has asked him twice.</p></section>
+</div>
+<div id="corte" aria-hidden="true"><span class="tinta f" style="--i:url(i/faixa.webp)"></span><b class="pin">Ready</b></div>
+</div>
+<script type="module" src="jogo.js"></script>
+</body></html>

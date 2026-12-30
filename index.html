@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRO, Roblox UI designer</title>
+<meta name="description" content="Five Roblox UIs you can click and play with."><link rel="canonical" href="https://operistudio.github.io/"><link rel="icon" href="icon.png"><meta name="theme-color" content="#b3181e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PRO, UI Designer"><meta property="og:title" content="PRO, Roblox UI designer"><meta property="og:description" content="Five Roblox UIs you can click and play with."><meta property="og:url" content="https://operistudio.github.io/">
+<meta property="og:image" content="https://operistudio.github.io/card/samurai.gif"><meta property="og:image:type" content="image/gif"><meta property="og:image:width" content="800"><meta property="og:image:height" content="450"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://operistudio.github.io/card/samurai.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&display=swap">
+<style>
+:root{--m:clamp(16px,2.8vw,48px);--b:104px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#000;scroll-behavior:auto}
+body{font:500 17px/1.4 Tektur,sans-serif;color:#fff;background:#000;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.inc{display:inline-block;transform:skewX(-9deg)}
+.bl{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:52px;padding:0 28px;font-weight:900;font-size:18px;color:#000;white-space:nowrap}
+.bl::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(12px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 12px);transform:skewX(-9deg);transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.bl:hover::before{transform:skewX(-9deg) scale(1.06)}.bl:active::before{transform:skewX(-9deg) scale(.96)}
+
+.capa{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--m)}
+.topo{position:relative;z-index:3;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-top:clamp(20px,3.6vh,40px);flex:none}
+.topo h1{font-weight:900;font-size:clamp(30px,min(8.4vw,17vh),176px);line-height:.95;letter-spacing:-.015em;transform:skewX(-9deg);transform-origin:0 100%}
+.pro{position:relative;z-index:2;pointer-events:none;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 0 clamp(18px,3.2vh,36px)}
+.pro svg{display:block;width:100%;height:auto;overflow:visible}
+.topo .bl,.pro svg,.pro a{pointer-events:auto}
+.lt{cursor:pointer;outline-offset:0}
+.lt g{transition:opacity .25s}.lt .ar{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:50% 50%}
+.pro[data-on] .lt g{opacity:.28}.pro[data-on=cafe] .lt[data-ui=cafe] g,.pro[data-on=anime] .lt[data-ui=anime] g,.pro[data-on=td] .lt[data-ui=td] g,.pro[data-on=samurai] .lt[data-ui=samurai] g{opacity:1}
+/* the horror lobby has no letter of its own: pointing at its name turns all three into windows to the forest */
+.noite{opacity:0;pointer-events:none;transition:opacity .3s}.pro[data-on=terror] .noite{opacity:1}.pro[data-on=terror] .lt g{opacity:0}
+.nomes{display:grid;grid-template-columns:32.6% 31.6% 1fr auto;margin-top:clamp(16px,2.4vh,30px);font-weight:900;font-size:clamp(13px,1.62vw,30px);line-height:1.1}
+.nomes a{transform:skewX(-9deg);transition:opacity .25s;padding:6px 0;width:max-content;max-width:100%}
+.pro[data-on] .nomes a{opacity:.35}.pro[data-on=cafe] [data-ui=cafe],.pro[data-on=anime] [data-ui=anime],.pro[data-on=td] [data-ui=td],.pro[data-on=samurai] [data-ui=samurai],.pro[data-on=terror] .nomes [data-ui=terror]{opacity:1!important}
+
+/* samurai vivo da capa */
+.heroi{position:absolute;z-index:1;left:0;top:0;width:100%;display:block;outline-offset:-8px;transition:opacity .25s}
+.heroi canvas,.heroi img,.heroi .sol{position:absolute;display:block;max-width:none}
+.heroi canvas{opacity:0;transition:opacity .5s;pointer-events:none}.heroi.vivo canvas{opacity:1}
+.heroi .sol{background:#b5191f;-webkit-mask:url(i/sol.webp) center/100% 100% no-repeat;mask:url(i/sol.webp) center/100% 100% no-repeat}
+.heroi b{position:absolute;font-weight:900;font-size:clamp(13px,1.62vw,30px);line-height:1.1;transform:skewX(-9deg);white-space:nowrap}
+.heroi .corpo{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 80%,transparent 97%);mask:linear-gradient(#000 80%,transparent 97%)}
+.heroi .alvo{position:absolute;inset:0}
+.heroi.vivo img{opacity:0;transition:opacity .5s}.capa.beira .heroi img{display:none}
+.pro .lado .lt[data-ui=samurai],.pro .lado .lt[data-ui=terror],.nomes [data-ui=samurai]{display:none}
+.capa.beira .lado{width:70%!important}.capa.beira .nomes{grid-template-columns:22.8% 22.1% 22.4% auto;justify-content:start}
+.capa:has(.pro[data-on]) .heroi{opacity:.3}.capa:has(.heroi:hover) .lt g{opacity:.28}.capa:has(.heroi:hover) .nomes a{opacity:.35}
+.palco{background:#000}
+.palco header{display:flex;align-items:center;gap:32px;height:var(--b);padding:0 var(--m)}
+.palco h2{flex:1;font-weight:900;font-size:clamp(24px,4.300vw,64px);line-height:1;letter-spacing:-.01em;transform:skewX(-9deg);transform-origin:0 100%}
+.dica{font-size:17px}
+.tela{position:relative;height:calc(100svh - var(--b));min-height:420px;background:var(--c);overflow:hidden}
+.tela iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}
+.tela .espera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px);transform:scale(1.05)}
+.viva iframe{opacity:1}.viva .espera{visibility:hidden;transition:visibility 0s .4s}
+.fecha{display:none;position:absolute;right:16px;top:16px;z-index:3;width:52px;height:52px;background:#fff;color:#000;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);place-items:center}.fecha svg{width:26px}
+.tiras{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0;padding:0 var(--m);background:#000;height:clamp(120px,12vw,190px);overflow:hidden}
+.tiras button{position:relative;min-width:0;display:flex;flex-direction:column;padding:18px 0 0;text-align:left}
+.ft{position:relative;flex:1;min-height:0;display:block;overflow:hidden;transform:skewX(-9deg);margin-right:8px;background:var(--c)}
+.ft img{position:absolute;left:50%;top:50%;width:calc(100% + 60px);height:100%;object-fit:cover;transform:translate(-50%,-50%) skewX(9deg) scale(1.08);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s;opacity:.6}
+.tiras button:hover img,.tiras [aria-pressed=true] img{opacity:1;transform:translate(-50%,-50%) skewX(9deg) scale(1.16)}
+.tiras b{display:block;font-weight:700;font-size:15px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px;opacity:.75}
+.tiras [aria-pressed=true] b{opacity:1}
+.tiras [aria-pressed=true] .ft::after{content:"";position:absolute;inset:0;border-bottom:5px solid #fff}
+
+.fim{position:relative;background:#fff;color:#000;overflow:hidden;margin-top:0;color-scheme:light}
+.fim :focus-visible{outline-color:#000}
+.fale{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px var(--m);padding:clamp(48px,8vh,96px) var(--m) 0}
+.fale p{font-size:22px}
+.fale strong{display:block;font-weight:900;font-size:clamp(44px,8.400vw,150px);line-height:1;letter-spacing:-.015em;transform:skewX(-9deg);transform-origin:0 100%;margin-top:6px}
+.fale div+div{display:flex;gap:22px;flex-wrap:wrap;padding-bottom:12px}
+.marca{position:relative;margin:clamp(40px,9vh,110px) var(--m) 0}
+.marca svg{display:block;width:100%;height:auto}
+.fim .bl{color:#fff}.fim .bl::before{background:#000}
+
+
+#passa{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:var(--c,#000)}
+body.cheio{overflow:hidden}
+.tela.max{position:fixed;inset:0;z-index:60;height:100dvh;min-height:0}.tela.max .fecha{display:grid}
+@media (max-aspect-ratio:1/1){.tela.max.gira{width:100dvh;height:100dvw;inset:auto;left:100dvw;top:0;transform-origin:0 0;transform:rotate(90deg)}}
+
+@media (max-width:820px){
+:root{--b:76px}
+.topo{padding-top:18px;align-items:center}.bl{height:46px;padding:0 20px;font-size:16px}
+.dica{display:none}.palco header{gap:14px}
+.tela{height:min(74vw,calc(100svh - var(--b)));min-height:0}
+.tiras{display:flex;overflow-x:auto;height:138px;scrollbar-width:none;padding-right:0}.tiras::-webkit-scrollbar{display:none}.tiras button{flex:0 0 150px}
+.palco+.palco{margin-top:28px}
+.marca{margin-top:72px}.marca }
+@media (max-width:820px) and (orientation:portrait){
+.pro{justify-content:flex-start;padding-bottom:36px}
+.pro .lado{display:none}.pilha{display:grid!important;gap:14px}
+.nomes{display:none}
+}
+.pilha{display:none}
+.pilha a{display:flex;align-items:center;gap:4px}.pilha svg{flex:none;height:min(20svh,46vw);width:auto}.pilha b{font-weight:900;font-size:22px;line-height:1.08;transform:skewX(-9deg)}
+.pilha a:nth-child(2){flex-direction:row-reverse;text-align:right}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="c-tudo"><path d="M427 139L123 139L105 252L327 252L311 338L235 339L244 270L102 270L53 578L194 579L216 451L379 451L448 393L479 197ZM524 139L506 252L726 252L724 291L712 338L636 339L645 270L503 270L454 578L595 579L616 453L687 451L696 464L678 579L819 579L842 436L814 399L853 367L880 197L828 139ZM986 139L916 197L907 252L1138 253L1106 459L1101 465L1016 464L1047 270L905 270L865 521L917 579L1168 579L1239 518L1290 198L1237 139Z"/></clipPath><clipPath id="c-cafe"><path d="M427 139L123 139L105 252L327 252L311 338L235 339L244 270L102 270L53 578L194 579L216 451L379 451L448 393L479 197Z"/></clipPath><clipPath id="c-anime"><path d="M524 139L506 252L726 252L724 291L712 338L636 339L645 270L503 270L454 578L595 579L616 453L687 451L696 464L678 579L819 579L842 436L814 399L853 367L880 197L828 139Z"/></clipPath><clipPath id="c-td"><path d="M986 139L916 197L907 252L1138 253L1106 459L1101 465L1016 464L1047 270L905 270L865 521L917 579L1168 579L1239 518L1290 198L1237 139Z"/></clipPath><clipPath id="c-samurai"><path d="M1395 139L1343 196L1283 579L1583 579L1633 522L1695 139Z"/></clipPath><clipPath id="c-terror"><path d="M1815 139L1763 522L1813 579L2115 579L2166 196L2127 139Z"/></clipPath></defs></svg>
+<main>
+<section class="capa" id="top">
+<div class="topo"><h1>Roblox UI designer</h1><a class="bl" href="#contact">Message me</a></div>
+<a class="heroi" href="#samurai" data-ui="samurai" aria-label="Open Samurai Hero UI" tabindex="-1"><span class="sol"></span><span class="corpo"><img src="i/samurai-busto.webp" alt=""><canvas></canvas></span><span class="alvo"></span><b>Samurai Hero UI</b></a>
+<div class="pro">
+<svg class="lado" viewBox="53 139 1237 441" role="group" aria-label="PRO"><a href="#cafe" class="lt" data-ui="cafe" aria-label="Open Bakery"><g clip-path="url(#c-cafe)"><rect x="53" y="139" width="426" height="441" fill="#f58a2c"/><image class="ar" href="i/cafe-shop.webp" x="-204" y="116" width="900" height="506" preserveAspectRatio="xMidYMid slice"/></g></a><a href="#anime" class="lt" data-ui="anime" aria-label="Open Anime Simulator UI"><g clip-path="url(#c-anime)"><rect x="454" y="139" width="426" height="441" fill="#4a060c"/><image class="ar" href="i/anime-boss.webp" x="277" y="106" width="900" height="506" preserveAspectRatio="xMidYMid slice"/></g></a><a href="#td" class="lt" data-ui="td" aria-label="Open Anime Tower Defense"><g clip-path="url(#c-td)"><rect x="865" y="139" width="425" height="441" fill="#2b1608"/><image class="ar" href="i/td-units.webp" x="709" y="106" width="1181" height="506" preserveAspectRatio="xMidYMid slice"/></g></a><a href="#samurai" class="lt" data-ui="samurai" aria-label="Open Samurai Hero UI"><g clip-path="url(#c-samurai)"><rect x="1283" y="139" width="412" height="441" fill="#cfcdca"/><image class="ar" href="i/samurai.webp" x="1051" y="92" width="1000" height="562" preserveAspectRatio="xMidYMid slice"/></g></a><a href="#terror" class="lt" data-ui="terror" aria-label="Open Horror Lobby UI"><g clip-path="url(#c-terror)"><rect x="1763" y="139" width="403" height="441" fill="#1a0b07"/><image class="ar" href="i/terror.webp" x="1388" y="134" width="1080" height="491" preserveAspectRatio="xMidYMid slice"/></g></a><g class="noite" clip-path="url(#c-tudo)"><image href="i/terror.webp" x="53" y="78" width="1237" height="562" preserveAspectRatio="xMidYMid slice"/></g></svg>
+<div class="pilha"></div>
+<nav class="nomes" aria-label="Playable UIs"><a href="#cafe" data-ui="cafe">Bakery</a><a href="#anime" data-ui="anime">Anime Simulator UI</a><a href="#td" data-ui="td">Anime Tower Defense</a><a href="#samurai" data-ui="samurai">Samurai Hero UI</a><a href="#terror" data-ui="terror">Horror Lobby UI</a></nav>
+</div>
+</section>
+<section class="palco" id="samurai" data-ui="samurai" style="--c:#cfcdca;--n:8">
+<header><h2>Samurai Hero UI</h2><p class="dica">Click anything, it works.</p><button class="bl cheio" type="button">Full screen</button></header>
+<div class="tela"><img class="espera" src="i/m/samurai-tec.webp" alt=""><button class="fecha" type="button" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.500"/></svg></button></div>
+<div class="tiras" role="group" aria-label="Samurai Hero UI screens"><button type="button" data-go="tec" aria-pressed=true><span class="ft"><img loading="lazy" src="i/m/samurai-tec.webp" alt=""></span><b>Hero</b></button><button type="button" data-go="t0"><span class="ft"><img loading="lazy" src="i/m/samurai-t0.webp" alt=""></span><b>First Cut</b></button><button type="button" data-go="t1"><span class="ft"><img loading="lazy" src="i/m/samurai-t1.webp" alt=""></span><b>Moonfall</b></button><button type="button" data-go="t2"><span class="ft"><img loading="lazy" src="i/m/samurai-t2.webp" alt=""></span><b>Iron Gale</b></button><button type="button" data-go="t3"><span class="ft"><img loading="lazy" src="i/m/samurai-t3.webp" alt=""></span><b>Last Breath</b></button><button type="button" data-go="eq"><span class="ft"><img loading="lazy" src="i/m/samurai-eq.webp" alt=""></span><b>Equip</b></button><button type="button" data-go="eq2"><span class="ft"><img loading="lazy" src="i/m/samurai-eq2.webp" alt=""></span><b>No helmet</b></button><button type="button" data-go="lore"><span class="ft"><img loading="lazy" src="i/m/samurai-lore.webp" alt=""></span><b>Lore</b></button></div>
+</section>
+<section class="palco" id="cafe" data-ui="cafe" style="--c:#f58a2c;--n:7">
+<header><h2>Bakery</h2><p class="dica">Click anything, it works.</p><button class="bl cheio" type="button">Full screen</button></header>
+<div class="tela"><img class="espera" src="i/m/cafe-hud.webp" alt=""><button class="fecha" type="button" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.500"/></svg></button></div>
+<div class="tiras" role="group" aria-label="Bakery screens"><button type="button" data-go="hud" aria-pressed=true><span class="ft"><img loading="lazy" src="i/m/cafe-hud.webp" alt=""></span><b>HUD</b></button><button type="button" data-go="shop"><span class="ft"><img loading="lazy" src="i/m/cafe-shop.webp" alt=""></span><b>Shop</b></button><button type="button" data-go="index"><span class="ft"><img loading="lazy" src="i/m/cafe-index.webp" alt=""></span><b>Index</b></button><button type="button" data-go="bag"><span class="ft"><img loading="lazy" src="i/m/cafe-bag.webp" alt=""></span><b>Backpack</b></button><button type="button" data-go="upgrades"><span class="ft"><img loading="lazy" src="i/m/cafe-upgrades.webp" alt=""></span><b>Upgrades</b></button><button type="button" data-go="daily"><span class="ft"><img loading="lazy" src="i/m/cafe-daily.webp" alt=""></span><b>Daily rewards</b></button><button type="button" data-go="settings"><span class="ft"><img loading="lazy" src="i/m/cafe-settings.webp" alt=""></span><b>Settings</b></button></div>
+</section>
+<section class="palco" id="anime" data-ui="anime" style="--c:#4a060c;--n:10">
+<header><h2>Anime Simulator UI</h2><p class="dica">Click anything, it works.</p><button class="bl cheio" type="button">Full screen</button></header>
+<div class="tela"><img class="espera" src="i/m/anime-hud.webp" alt=""><button class="fecha" type="button" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.500"/></svg></button></div>
+<div class="tiras" role="group" aria-label="Anime Simulator UI screens"><button type="button" data-go="hud" aria-pressed=true><span class="ft"><img loading="lazy" src="i/m/anime-hud.webp" alt=""></span><b>HUD</b></button><button type="button" data-go="pets"><span class="ft"><img loading="lazy" src="i/m/anime-pets.webp" alt=""></span><b>Pets</b></button><button type="button" data-go="boss"><span class="ft"><img loading="lazy" src="i/m/anime-boss.webp" alt=""></span><b>Boss fight</b></button><button type="button" data-go="loja"><span class="ft"><img loading="lazy" src="i/m/anime-loja.webp" alt=""></span><b>Shop</b></button><button type="button" data-go="raid"><span class="ft"><img loading="lazy" src="i/m/anime-raid.webp" alt=""></span><b>Boss shield</b></button><button type="button" data-go="pocoes"><span class="ft"><img loading="lazy" src="i/m/anime-pocoes.webp" alt=""></span><b>Potions</b></button><button type="button" data-go="titulos"><span class="ft"><img loading="lazy" src="i/m/anime-titulos.webp" alt=""></span><b>Titles</b></button><button type="button" data-go="mochila"><span class="ft"><img loading="lazy" src="i/m/anime-mochila.webp" alt=""></span><b>Backpack</b></button><button type="button" data-go="montarias"><span class="ft"><img loading="lazy" src="i/m/anime-montarias.webp" alt=""></span><b>Mounts</b></button><button type="button" data-go="vitoria"><span class="ft"><img loading="lazy" src="i/m/anime-vitoria.webp" alt=""></span><b>Victory</b></button></div>
+</section>
+<section class="palco" id="td" data-ui="td" style="--c:#2b1608;--n:5">
+<header><h2>Anime Tower Defense</h2><p class="dica">Click anything, it works.</p><button class="bl cheio" type="button">Full screen</button></header>
+<div class="tela"><img class="espera" src="i/m/td-hud.webp" alt=""><button class="fecha" type="button" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.500"/></svg></button></div>
+<div class="tiras" role="group" aria-label="Anime Tower Defense screens"><button type="button" data-go="hud" aria-pressed=true><span class="ft"><img loading="lazy" src="i/m/td-hud.webp" alt=""></span><b>HUD</b></button><button type="button" data-go="units"><span class="ft"><img loading="lazy" src="i/m/td-units.webp" alt=""></span><b>Units</b></button><button type="button" data-go="sell"><span class="ft"><img loading="lazy" src="i/m/td-sell.webp" alt=""></span><b>Sell units</b></button><button type="button" data-go="log"><span class="ft"><img loading="lazy" src="i/m/td-log.webp" alt=""></span><b>Update log</b></button><button type="button" data-go="modos"><span class="ft"><img loading="lazy" src="i/m/td-modos.webp" alt=""></span><b>Game modes</b></button></div>
+</section>
+<section class="palco" id="terror" data-ui="terror" style="--c:#1a0b07;--n:6">
+<header><h2>Horror Lobby UI</h2><p class="dica">Click anything, it works.</p><button class="bl cheio" type="button">Full screen</button></header>
+<div class="tela"><img class="espera" src="i/m/terror-chars.webp" alt=""><button class="fecha" type="button" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.500"/></svg></button></div>
+<div class="tiras" role="group" aria-label="Horror Lobby UI screens"><button type="button" data-go="chars" aria-pressed=true><span class="ft"><img loading="lazy" src="i/m/terror-chars.webp" alt=""></span><b>Survivors</b></button><button type="button" data-go="load"><span class="ft"><img loading="lazy" src="i/m/terror-load.webp" alt=""></span><b>Loadout</b></button><button type="button" data-go="roots"><span class="ft"><img loading="lazy" src="i/m/terror-roots.webp" alt=""></span><b>Roots</b></button><button type="button" data-go="outfit"><span class="ft"><img loading="lazy" src="i/m/terror-outfit.webp" alt=""></span><b>Outfits</b></button><button type="button" data-go="mata"><span class="ft"><img loading="lazy" src="i/m/terror-mata.webp" alt=""></span><b>Killers</b></button><button type="button" data-go="achou"><span class="ft"><img loading="lazy" src="i/m/terror-achou.webp" alt=""></span><b>Match found</b></button></div>
+</section>
+<section class="fim" id="contact">
+<div class="fale"><div><p>Message me on Discord</p><strong>lucassolit</strong></div><div><button class="bl" id="copia" type="button">Copy username</button></div></div>
+<div class="marca"><svg viewBox="53 139 1237 441" aria-label="PRO" role="img"><path d="M427 139L123 139L105 252L327 252L311 338L235 339L244 270L102 270L53 578L194 579L216 451L379 451L448 393L479 197Z"/><path d="M524 139L506 252L726 252L724 291L712 338L636 339L645 270L503 270L454 578L595 579L616 453L687 451L696 464L678 579L819 579L842 436L814 399L853 367L880 197L828 139Z"/><path d="M986 139L916 197L907 252L1138 253L1106 459L1101 465L1016 464L1047 270L905 270L865 521L917 579L1168 579L1239 518L1290 198L1237 139Z"/></svg></div>
+</section>
+</main>
+<div id="passa" aria-hidden="true"></div>
+<script>
+{
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// stages: load the live UI when it gets close, let it play by itself while it is on screen
+const palcos = $$('.palco').map((el) => {
+  const o = { el, ui: el.dataset.ui, tela: $('.tela', el), f: null, viva: false, fila: null, vis: false };
+  o.manda = (m) => { if (o.viva) o.f.contentWindow.postMessage(m, '*'); };
+  o.liga = () => { if (o.f) return; o.f = document.createElement('iframe'); o.f.title = $('h2', el).textContent; o.f.src = 'play/' + o.ui + '.html'; o.tela.prepend(o.f); };
+  o.marca = (k) => $$('.tiras button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === k));
+  o.vai = (k) => { o.liga(); o.marca(k); if (o.viva) o.manda({ go: k }); else o.fila = k; };
+  $('.tiras', el).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; o.vai(b.dataset.go); const t = el.getBoundingClientRect().top; if (Math.abs(t) > 40 && innerWidth > 820) scrollTo({ top: scrollY + t, behavior: calmo ? 'auto' : 'smooth' }); };
+  const cheia = (v) => { o.tela.classList.toggle('max', v); o.tela.classList.toggle('gira', v); document.body.classList.toggle('cheio', v); o.manda({ demo: 0 }); o.manda({ ver: 1 }); $(v ? '.fecha' : '.cheio', el).focus({ preventScroll: true }); };
+  $('.cheio', el).onclick = () => { o.liga(); cheia(true); }; $('.fecha', el).onclick = () => cheia(false); o.sai = () => o.tela.classList.contains('max') && cheia(false);
+  return o;
+});
+addEventListener('message', (e) => {
+  const o = palcos.find((t) => t.f && t.f.contentWindow === e.source), d = e.data || {}; if (!o) return;
+  if (d.ui === 'ready') setTimeout(() => { o.viva = true; o.tela.classList.add('viva'); if (o.fila) { o.manda({ go: o.fila }); o.fila = null; } else if (o.vis) o.manda({ demo: 1 }); o.manda({ ver: o.perto ? 1 : 0 }); }, 80);
+  if (d.ui === 'onde') o.marca(d.k);
+});
+addEventListener('keydown', (e) => e.key === 'Escape' && palcos.forEach((o) => o.sai()));
+const perto = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && palcos.find((o) => o.tela === e.target).liga()), { rootMargin: '900px 0px' });
+const olha = new IntersectionObserver((es) => es.forEach((e) => { const o = palcos.find((o) => o.tela === e.target); o.vis = e.intersectionRatio > .55; o.perto = e.isIntersecting; o.manda({ demo: o.vis ? 1 : 0 }); o.manda({ ver: o.perto ? 1 : 0 }); }), { threshold: [0, .55, .6] });
+palcos.forEach((o) => { perto.observe(o.tela); olha.observe(o.tela); });
+
+// cover: every letter is a window to one UI
+const pro = $('.pro'), svg = $('.lado');
+const FOCO = { cafe: [250, 196], anime: [600, 196], td: [1172, 400], samurai: [1490, 360], terror: [600, 196] };
+const pilha = $('.pilha'); $$('.lt').forEach((a) => { const u = a.dataset.ui, c = $('#c-' + u + ' path').getAttribute('d'), n = c.match(/[\d.]+/g).map(Number), x = Math.min(...n.filter((_, i) => !(i % 2))), X = Math.max(...n.filter((_, i) => !(i % 2))); const l = document.createElement('a'); l.href = '#' + u; l.dataset.ui = u; l.innerHTML = `<svg viewBox="${x} 139 ${X - x} 441" aria-hidden="true">${$('g', a).outerHTML}</svg><b>${$('.nomes [data-ui=' + u + ']').textContent}</b>`; pilha.append(l); });
+pro.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const a = e.target.closest('[data-ui]'); a ? pro.dataset.on = a.dataset.ui : delete pro.dataset.on; }); pro.addEventListener('pointerleave', () => delete pro.dataset.on);
+pro.addEventListener('focusin', (e) => { const a = e.target.closest('[data-ui]'); if (a && a.matches(':focus-visible')) pro.dataset.on = a.dataset.ui; }); pro.addEventListener('focusout', () => delete pro.dataset.on);
+// the live samurai fills the space between the headline and the letters; on wide windows it steps out of its own frame
+const capa = $('.capa'), heroi = $('.heroi'), corpo = $('.corpo'), tela3 = $('.heroi canvas'); let H3 = null, capaVista = true;
+const px = (e, p) => parseFloat(getComputedStyle(e)[p]);
+const arruma = () => {
+  const larga = innerWidth > 820, topo = $('.topo'), nomes = $('.nomes'); capa.classList.remove('alta', 'beira'); heroi.style.display = larga ? '' : 'none'; if (!larga) return;
+  const livre = innerHeight - topo.offsetHeight - svg.clientWidth * 441 / 1237 - nomes.offsetHeight - px(nomes, 'marginTop') - px(pro, 'paddingTop') - px(pro, 'paddingBottom'), alta = livre > 260; capa.classList.add(alta ? 'alta' : 'beira');
+  const c = capa.getBoundingClientRect(), y0 = svg.getBoundingClientRect().top - c.top, yn = nomes.getBoundingClientRect().top - c.top, yh = $('h1').getBoundingClientRect().bottom - c.top, m = px(capa, 'paddingRight'), TP = 6.72; // TP: altura dos chifres, em blocos
+  // tall window: he rises behind the letters, in the middle. wide window: he stands on the right and the blade crosses over them
+  let uni, topY, alt, cx;
+  if (alta) { const vao = y0 - yh - 14; uni = Math.min(vao / 3.05, c.width / 11.6); topY = y0 - Math.min(vao + 30, uni * 3.5); alt = y0 + uni * .55 - topY; cx = c.width * .555; }
+  else { topY = yh + 6; alt = yn - topY; uni = alt / 5; cx = c.width - uni * 2.35; }
+  Object.assign(heroi.style, { top: topY + 'px', height: (alta ? alt : c.height - topY) + 'px' }); corpo.style.height = alt + 'px'; Object.assign(tela3.style, { left: '0', top: '0', width: c.width + 'px', height: alt + 'px' });
+  const R = uni * 1.98, sy = (TP - 4.95) * uni; Object.assign($('.sol', heroi).style, { left: cx - R + 'px', top: sy - R + 'px', width: 2 * R + 'px', height: 2 * R + 'px' });
+  Object.assign($('img', heroi).style, { width: 1700 / 130 * uni + 'px', left: cx - 850 / 130 * uni + 'px', top: (TP - (2.9 + 500 / 130)) * uni + 'px' });
+  Object.assign($('b', heroi).style, alta ? { left: 'auto', right: m + 'px', top: 'auto', bottom: uni * .55 + 18 + 'px' } : { left: 'auto', right: m + 'px', top: yn - topY + 6 + 'px', bottom: 'auto' });
+  $('.alvo', heroi).style.left = alta ? '0' : cx - uni * 1.5 + 'px';
+  H3 && H3.poe({ modo: alta ? 'busto' : 'beira', w: c.width, h: alt, uni, base: TP - alt / uni, dx: (c.width / 2 - cx) / uni, gy: alta ? 0 : 5.12 - (y0 - topY) / uni });
+};
+arruma(); document.fonts.ready.then(arruma); let adia = 0; addEventListener('resize', () => { cancelAnimationFrame(adia); adia = requestAnimationFrame(arruma); });
+if (innerWidth > 820) addEventListener('load', () => { const s = document.createElement('script'); s.src = 'play/capa3d.js'; s.onload = () => { try { H3 = CAPA3D(tela3, calmo); } catch { return; } arruma(); heroi.classList.add('vivo'); H3.liga(capaVista); }; document.head.append(s); });
+new IntersectionObserver(([e]) => { capaVista = e.isIntersecting; H3 && H3.liga(capaVista); }).observe(capa);
+heroi.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); entra('samurai'); });
+let ocupado = false;
+const entra = (u) => {
+  const o = palcos.find((x) => x.ui === u), chega = () => { o.el.scrollIntoView(); history.replaceState(null, '', '#' + u); };
+  o.liga(); if (calmo || ocupado) { chega(); return; }
+  ocupado = true; const cor = getComputedStyle(o.el).getPropertyValue('--c'), v = $('#passa'); v.style.background = cor;
+  const alto = getComputedStyle(svg).display === 'none', solto = u === 'samurai' && !alto, m = solto ? heroi : alto ? $('.pilha [data-ui=' + u + '] svg') : svg, r = m.getBoundingClientRect(), vb = solto ? { x: 0, y: 0, width: r.width } : m.viewBox.baseVal, [fx, fy] = solto ? [r.width * (capa.classList.contains('alta') ? .555 : .84), r.height * .4] : FOCO[u], k = r.width / vb.width, px = (fx - vb.x) * k, py = (fy - vb.y) * k; if (!alto) H3 && H3.liga(false); if (!solto && !alto) heroi.style.visibility = 'hidden';
+  if (u !== 'terror') delete pro.dataset.on; else if (!alto) pro.dataset.on = u; if (!solto) m.style.position = 'relative'; m.style.zIndex = 40; m.style.transformOrigin = px + 'px ' + py + 'px';
+  const z = solto ? 3.4 : Math.max(innerWidth, innerHeight) / (80 * k), a = m.animate([{ transform: 'none' }, { transform: `translate(${innerWidth / 2 - r.left - px}px,${innerHeight / 2 - r.top - py}px) scale(${z})` }], { duration: 620, easing: 'cubic-bezier(.7,0,.75,.35)', fill: 'forwards' });
+  v.animate([{ opacity: 0 }, { opacity: 0, offset: .72 }, { opacity: 1 }], { duration: 620, fill: 'forwards' });
+  a.onfinish = () => { delete pro.dataset.on; heroi.style.visibility = ''; chega(); setTimeout(() => H3 && H3.liga(capaVista), 400); a.cancel(); m.style.zIndex = ''; v.getAnimations().forEach((x) => x.cancel()); v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out' }); ocupado = false; };
+};
+pro.addEventListener('click', (e) => { const a = e.target.closest('[data-ui]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); entra(a.dataset.ui); });
+// the picture behind each letter drifts and follows the mouse a little
+const ars = $$('.ar', svg); let mx = 0, my = 0, ax = 0, ay = 0, vendo = true;
+new IntersectionObserver(([e]) => { vendo = e.isIntersecting; if (vendo && !calmo) requestAnimationFrame(anda); }).observe(pro);
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
+const todas = () => [...ars, ...$$('.pilha .ar')];
+let lista = null; const anda = (t) => { if (!vendo) return; lista = lista || todas(); ax += (mx - ax) * .06; ay += (my - ay) * .06; lista.forEach((a, i) => { const f = t / 5200 + (i % 3) * 2.1; a.setAttribute('transform', `translate(${(Math.sin(f) * 46 - ax * 90).toFixed(1)} ${(Math.cos(f * .8) * 14 - ay * 36).toFixed(1)})`); }); requestAnimationFrame(anda); };
+
+const copia = $('#copia'); copia.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText('lucassolit'); } catch { ok = false; } copia.textContent = ok ? 'Copied' : 'lucassolit'; setTimeout(() => copia.textContent = 'Copy username', 2000); };
+}
+</script>
+</body>
+</html>
